@@ -30,7 +30,7 @@ if [[ $- == *i* ]]; then
     REAL_USER="${SUDO_USER:-$USER}"
 
     if [ "$EUID" -eq 0 ] && [ "$REAL_USER" != "root" ]; then
-        export HISTFILE="/root/.bash_history_${REAL_USER}"
+        export HISTFILE="/root/bash_history_${REAL_USER}"
     fi
 
     export HISTTIMEFORMAT="%F %T "
