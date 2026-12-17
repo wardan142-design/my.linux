@@ -2,8 +2,8 @@
 set -e
 
 # Запуск через wget:
-# wget -qO- https://githubusercontent.com | bash
-# curl -sL https://githubusercontent.com | bash
+# wget -qO- https://raw.githubusercontent.com/wardan142-design/my.linux/refs/heads/main/ssh-harden.sh | bash
+# curl -sL https://raw.githubusercontent.com/wardan142-design/my.linux/refs/heads/main/ssh-harden.sh | bash
 
 if [ "$EUID" -ne 0 ]; then
     echo "Ошибка: запустите скрипт от имени root (или через sudo)."
