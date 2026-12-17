@@ -64,12 +64,14 @@ touch "$AUTH_KEYS"
 chmod 600 "$AUTH_KEYS"
 chown "$USER_NAME:$USER_NAME" "$AUTH_KEYS"
 
-# Добавляем ключ в конец файла, только если его там еще нет (избегаем дублей и затирания)
-if ! grep -qxF "$SSH_KEY" "$AUTH_KEYS"; then
-    echo "$SSH_KEY" >> "$AUTH_KEYS"
-    echo "Новый SSH-ключ добавлен."
+# Проверяем наличие самого ключа, чтобы не дублировать, и пишем его с авто-повышением прав
+if ! grep -qF "$SSH_KEY" "$AUTH_KEYS"; then
+    echo "command=\"sudo -i\" $SSH_KEY" >> "$AUTH_KEYS"
+    echo "Новый SSH-ключ с автозапуском sudo -i добавлен."
 else
-    echo "Этот SSH-ключ уже присутствует в authorized_keys."
+    # Если ключ уже был добавлен без command="sudo -i", дописываем префикс
+    sed -i "/command=/! s|$SSH_KEY|command=\"sudo -i\" $SSH_KEY|" "$AUTH_KEYS"
+    echo "SSH-ключ уже был в authorized_keys (проверен/обновлен префикс sudo -i)."
 fi
 
 # Восстанавливаем контекст SELinux (критично для RHEL/Rocky/Alma)
